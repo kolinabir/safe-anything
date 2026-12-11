@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Agent: `agent.sensitive-file-access` now also flags `~/.kube/config` and
+  `~/.config/gcloud/application_default_credentials.json`, including the `$HOME/` and `${HOME}/`
+  forms. A forbidding instruction and a project `./kube/config/` folder stay quiet (#397).
 - Agent: `agent.sensitive-file-access` now also matches `$HOME/` and `${HOME}/` forms of the
   home-directory credential paths (`~/.ssh`, `~/.config/gh/hosts.yml`, `~/.npmrc`, `~/.pypirc` and
   `~/.docker/config.json`), and keeps forbidding instructions naming `$HOME` / `${HOME}` quiet.
