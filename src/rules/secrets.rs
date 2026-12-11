@@ -402,7 +402,7 @@ pub static RULES: &[Rule] = &[
     secret!(
         "secret.github-token",
         Critical,
-        r"\b(gh[pousr]_[A-Za-z0-9]{36,}|github_pat_[A-Za-z0-9_]{60,})",
+        r"(?:\\[nrt]|\b)(gh[pousr]_[A-Za-z0-9]{36,}|github_pat_[A-Za-z0-9_]{60,})",
         "A GitHub token is written in the file."
     ),
     secret!(
