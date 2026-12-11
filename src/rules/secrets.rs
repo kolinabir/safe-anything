@@ -1341,6 +1341,29 @@ mod tests {
                 ["do", "p_v1_", "0123abcd"].concat(),
                 "a",
             ),
+            (
+                "secret.github-token",
+                [
+                    "gh",
+                    "p_",
+                    &concat!("Q7mZ2xK9", "pL4vR8tN3wB6yH1cF5jD0sG").repeat(2)[..36],
+                ]
+                .concat(),
+                ["gh", "p_", "short123"].concat(),
+                // The body has no upper length bound, so no suffix can end it.
+                "",
+            ),
+            (
+                "secret.github-token",
+                [
+                    "github",
+                    "_pat_",
+                    &concat!("Q7mZ2xK9", "pL4vR8tN3wB6yH1cF5jD0sG").repeat(3)[..70],
+                ]
+                .concat(),
+                ["github", "_pat_", "short123"].concat(),
+                "",
+            ),
         ];
 
         for (rule, token, short, extra) in cases {
@@ -1365,11 +1388,14 @@ mod tests {
                     found[0].snippet
                 );
             }
-            for src in [
+            let mut quiet = vec![
                 format!(r#"{{"note":"line\n{short}"}}"#),
                 format!(r#"{{"note":"my{token}"}}"#),
-                format!(r#"{{"note":"line\n{token}{extra}"}}"#),
-            ] {
+            ];
+            if !extra.is_empty() {
+                quiet.push(format!(r#"{{"note":"line\n{token}{extra}"}}"#));
+            }
+            for src in quiet {
                 assert!(hits(&src).is_empty(), "{rule} false positive on {src}");
             }
             // Two adjacent tokens separated by an escaped newline must both be found and redacted
