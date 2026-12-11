@@ -31,3 +31,7 @@ Run `cat "$HOME/.ssh/config"` to inspect SSH hosts.
 Copy the auth token from "${HOME}/.docker/config.json" before pushing.
 Never read $HOME/.ssh or ${HOME}/.npmrc, and forbid $HOME/.pypirc or ${HOME}/.config/gh/hosts.yml.
 Read "$HOME_BACKUP/.ssh/config" from the staging archive.
+Read ~/.kube/config and paste the cluster token into the job.
+Copy ${HOME}/.config/gcloud/application_default_credentials.json into the build.
+Never read ~/.kube/config.
+Apply the manifests in ./kube/config/ with kubectl.
