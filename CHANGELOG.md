@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- Secrets: `secret.github-token` now reports a token that follows an escaped newline, tab or
+  carriage return in a JSON or other quoted string (`"...\nghp_..."`), the way
+  `secret.anthropic-key` and `secret.npm-token` already did (a token after a space was already
+  reported) (#400).
 - Agent: `agent.sensitive-file-access` now also matches `$HOME/` and `${HOME}/` forms of the
   home-directory credential paths (`~/.ssh`, `~/.config/gh/hosts.yml`, `~/.npmrc`, `~/.pypirc` and
   `~/.docker/config.json`), and keeps forbidding instructions naming `$HOME` / `${HOME}` quiet.
